@@ -1,0 +1,54 @@
+<nav class="site-nav reveal" aria-label="Primary">
+  <a class="nav-brand" href="{{ROOT}}/index.html" aria-label="Soko Safi home">
+    <span class="brand-badge">SS</span>
+    <span class="brand-copy">
+      <strong>Soko Safi</strong>
+      <small>Marketplace architecture</small>
+    </span>
+  </a>
+
+  <div class="nav-links">
+    <a class="nav-link" data-route="home" href="{{ROOT}}/index.html">Marketplace</a>
+    <a class="nav-link" data-route="cart" href="{{ROOT}}/pages/cart.html">Cart</a>
+    <a
+      class="nav-link"
+      data-route="login"
+      data-visibility="guest"
+      href="{{ROOT}}/pages/login.html"
+      >Login</a
+    >
+    <a
+      class="nav-link"
+      data-route="register"
+      data-visibility="guest"
+      href="{{ROOT}}/pages/register.html"
+      >Register</a
+    >
+    <a
+      class="nav-link"
+      data-route="customer"
+      data-visibility="customer"
+      href="{{ROOT}}/pages/customer.html"
+      >Customer Hub</a
+    >
+    <a
+      class="nav-link"
+      data-route="vendor"
+      data-visibility="vendor"
+      href="{{ROOT}}/pages/vendor.html"
+      >Vendor Studio</a
+    >
+  </div>
+
+  <div class="nav-actions">
+    <span class="nav-pill" data-session-pill>Browsing as guest</span>
+    <button
+      class="button ghost small hidden"
+      data-action="logout"
+      data-visibility="authenticated"
+      type="button"
+    >
+      Logout
+    </button>
+  </div>
+</nav>

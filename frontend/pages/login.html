@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Soko Safi | Login</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles/main.css" />
+    <script type="module" src="../scripts/pages/login-page.js"></script>
+  </head>
+  <body data-root=".." data-page="login">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="site-shell">
+      <div data-component="navbar"></div>
+
+      <main class="page-content">
+        <div id="pageFlash" class="flash hidden" role="status" aria-live="polite"></div>
+
+        <section class="auth-layout reveal">
+          <aside class="auth-story">
+            <p class="eyebrow">Role-Based Routing</p>
+            <h1>Login sends each user to the right dashboard.</h1>
+            <p class="hero-text">
+              `auth.js` stores the JWT, user object, and role in localStorage,
+              then redirects `CUSTOMER` sessions to `customer.html` and
+              `VENDOR` sessions to `vendor.html`.
+            </p>
+            <div class="badge-row">
+              <span class="meta-pill">Vendor: alice / secret123</span>
+              <span class="meta-pill">Customer: bob / hunter2</span>
+            </div>
+
+            <form id="apiBaseForm" class="stack-form auth-inline-card" data-api-base-form>
+              <label>
+                API base URL
+                <input
+                  name="apiBaseUrl"
+                  type="url"
+                  placeholder="http://localhost:8080/api"
+                  required
+                />
+              </label>
+              <button class="button secondary" type="submit">Save API URL</button>
+            </form>
+          </aside>
+
+          <section class="auth-card">
+            <div class="section-intro tight">
+              <div>
+                <p class="eyebrow">Welcome Back</p>
+                <h2>Login to Soko Safi</h2>
+              </div>
+              <p class="muted">
+                New here? <a href="./register.html">Create an account</a>.
+              </p>
+            </div>
+
+            <form id="loginForm" class="stack-form">
+              <label>
+                Username
+                <input name="username" type="text" placeholder="alice" required />
+              </label>
+              <label>
+                Password
+                <input
+                  name="password"
+                  type="password"
+                  placeholder="secret123"
+                  required
+                />
+              </label>
+              <button class="button" type="submit">Login</button>
+            </form>
+          </section>
+        </section>
+      </main>
+
+      <div data-component="footer"></div>
+    </div>
+  </body>
+</html>

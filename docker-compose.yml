@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: sokosafi-db
+    restart: always
+
+    environment:
+      POSTGRES_DB: sokodigital
+      POSTGRES_USER: jj
+      POSTGRES_PASSWORD: september
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: sokosafi-api
+
+    depends_on:
+      - postgres
+
+    ports:
+      - "8080:8080"
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/sokodigital
+      SPRING_DATASOURCE_USERNAME: jj
+      SPRING_DATASOURCE_PASSWORD: september
+
+volumes:
+  postgres_data:

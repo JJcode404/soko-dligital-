@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Soko Safi">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f766e" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="#fff7ef" />
+  <path
+    d="M18 24c0-7.7 6.3-14 14-14s14 6.3 14 14v4h2c2.2 0 4 1.8 4 4v16c0 2.2-1.8 4-4 4H16c-2.2 0-4-1.8-4-4V32c0-2.2 1.8-4 4-4h2v-4Zm6 0v4h16v-4c0-4.4-3.6-8-8-8s-8 3.6-8 8Z"
+    fill="url(#g)"
+  />
+  <path
+    d="M22 38c2.9 3.7 6.4 5.5 10.4 5.5 3.9 0 7.3-1.8 10.1-5.5"
+    fill="none"
+    stroke="#fff7ef"
+    stroke-linecap="round"
+    stroke-width="4"
+  />
+</svg>

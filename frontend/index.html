@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Soko Safi | Marketplace</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/main.css" />
+    <script type="module" src="./scripts/pages/home-page.js"></script>
+  </head>
+  <body data-root="." data-page="home">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="site-shell">
+      <!-- Shared chrome is injected so the navbar/footer stay identical across static pages. -->
+      <div data-component="navbar"></div>
+
+      <main class="page-content">
+        <section class="hero-grid reveal">
+          <div class="hero-panel hero-copy">
+            <p class="eyebrow">Soko Safi Marketplace</p>
+            <h1>One storefront with a dedicated path for every role.</h1>
+            <p class="hero-text">
+              Public visitors can browse the catalogue, customers can fill carts
+              and place orders, and vendors can step into a focused inventory
+              studio after login.
+            </p>
+            <div class="button-row">
+              <a class="button" href="./pages/login.html">Sign in</a>
+              <a class="button ghost" href="./pages/register.html"
+                >Create account</a
+              >
+            </div>
+            <div class="badge-row">
+              <span class="meta-pill"
+                >Vendor demo: <strong>alice / secret123</strong></span
+              >
+              <span class="meta-pill"
+                >Customer demo: <strong>bob / hunter2</strong></span
+              >
+            </div>
+          </div>
+
+          <aside class="hero-panel hero-side">
+            <p class="eyebrow">Frontend Config</p>
+            <h2>Centralized API base URL</h2>
+            <p class="muted">
+              Every page reads the same `api.js` configuration, so changing the
+              backend URL once updates the whole static frontend shell.
+            </p>
+            <form id="apiBaseForm" class="stack-form" data-api-base-form>
+              <label>
+                API base URL
+                <input
+                  name="apiBaseUrl"
+                  type="url"
+                  placeholder="http://localhost:8080/api"
+                  required
+                />
+              </label>
+              <button class="button secondary" type="submit">
+                Save backend URL
+              </button>
+            </form>
+            <div class="stat-grid compact">
+              <article class="stat-card">
+                <span>Products</span>
+                <strong id="homeProductCount">0</strong>
+              </article>
+              <article class="stat-card">
+                <span>Categories</span>
+                <strong id="homeCategoryCount">0</strong>
+              </article>
+            </div>
+          </aside>
+        </section>
+
+        <div id="pageFlash" class="flash hidden" role="status" aria-live="polite"></div>
+
+        <section class="section-card reveal" aria-labelledby="catalogueTitle">
+          <div class="section-intro">
+            <div>
+              <p class="eyebrow">Public Catalogue</p>
+              <h2 id="catalogueTitle">Browse, filter, and jump into product detail pages</h2>
+            </div>
+            <p class="muted">
+              Product cards link to `product.html`, while customer sessions can
+              add items straight into the cart module backed by localStorage and
+              authenticated `fetch()` calls.
+            </p>
+          </div>
+
+          <form id="catalogueSearchForm" class="toolbar">
+            <label class="search-field">
+              <span class="sr-only">Search products</span>
+              <input
+                id="searchInput"
+                name="search"
+                type="search"
+                placeholder="Search soap, lotion, cables, baskets..."
+              />
+            </label>
+            <button class="button" type="submit">Search</button>
+            <button class="button ghost" id="clearFiltersBtn" type="button">
+              Reset
+            </button>
+          </form>
+
+          <div id="categoryFilters" class="chip-row" aria-label="Category filters"></div>
+          <p id="resultsSummary" class="muted section-summary"></p>
+          <div id="productGrid" class="product-grid"></div>
+        </section>
+      </main>
+
+      <div data-component="footer"></div>
+    </div>
+  </body>
+</html>
